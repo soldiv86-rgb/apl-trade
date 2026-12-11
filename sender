@@ -1,0 +1,46 @@
+-- autotrade_config_example.lua
+-- Put this in your loader / autoexec BEFORE running the trade script.
+-- Every key is optional. Leave a key out to keep its default. Same block works for both scripts
+-- (keys that belong to the other role are ignored).
+
+getgenv().TRADE_CONFIG = {
+	------------------------------------------------------------------ SENDER (alt)
+	-- The receiver is found automatically on the same PC. Only set these for another PC / phone:
+	-- TARGET_ID   = 10857261465,
+	-- TARGET_NAME = "divsooo8",
+
+	EGGS = {
+		ENABLE       = true,
+		-- ONLY      = { "sc_herox" },          -- send only these egg keys
+		-- EXCLUDE   = { sc_soulking = true },  -- never send these
+		-- EXTRA_KEYS = { "egg", "ekey" },      -- keys auto-discovery misses (check the startup log shows a count)
+		-- KEEP      = { sc_herox = 1 },        -- keep N of a key on the alt
+		KEEP_DEFAULT = 0,
+		-- MAX_PER_KEY = 10,
+	},
+	GEAR = {
+		ENABLE        = true,
+		SKIP_EQUIPPED = true,                   -- never send gear a character is wearing
+		MIN_RARITY    = 0,                      -- only gear with r >= this
+		-- SKIP_TYPES = { eq_rd_gun = true },
+	},
+	PETS = {
+		ENABLE        = true,
+		SKIP_EQUIPPED = true,
+		MIN_RARITY    = 0,
+		-- SKIP_KEYS  = { pet_bj_turtle = true },
+	},
+	-- MAX_ITEMS = 40,       -- cap items per trade
+	-- MAX_FAILS = 3,        -- rejected adds before it stops adding and presses ready
+	-- ASK_EVERY = 20,       -- seconds between trade requests
+
+	------------------------------------------------------------------ RECEIVER (main)
+	-- Senders on the same PC are found automatically. For other PCs / phones:
+	-- ALLOW_FROM = { 10856959489 },
+	-- ACCEPT_ANY = true,                       -- accept a request from anyone
+	ACCEPT = { eggs = true, gear = true, pets = true },
+}
+
+-- then run ONE of these (file must be in your executor's workspace folder):
+-- loadstring(readfile("apl_autotrade_sender.lua"))()     -- on the alt
+-- loadstring(readfile("apl_autotrade_receiver.lua"))()   -- on the main
